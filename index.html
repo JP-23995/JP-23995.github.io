@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>move2motion – Physiotherapie Lengnau</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --c1:#1B6FA8;
+  --c2:#154F78;
+  --cbg:#f5f9fc;
+  --c1l:#1B6FA808;
+}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--cbg);color:#1a1a1a;font-size:15px}
+a{text-decoration:none}
+
+/* NAV */
+nav{
+  position:sticky;top:0;z-index:100;
+  background:rgba(255,255,255,0.96);
+  border-bottom:1px solid #1B6FA822;
+  padding:14px 40px;
+  display:flex;align-items:center;justify-content:space-between;
+  backdrop-filter:blur(10px);
+}
+.logo-wrap{display:flex;align-items:center;gap:12px}
+.logo-svg{width:48px;height:48px}
+.logo-text{font-size:20px;font-weight:700;color:var(--c2);letter-spacing:-0.02em}
+.logo-text span{color:var(--c1)}
+.logo-sub{font-size:9px;letter-spacing:0.2em;text-transform:uppercase;color:var(--c1);font-weight:500;margin-top:2px}
+.nav-links{display:flex;gap:28px;list-style:none}
+.nav-links a{font-size:13px;font-weight:500;color:#666;letter-spacing:0.04em;text-transform:uppercase;transition:color 0.2s}
+.nav-links a:hover{color:var(--c1)}
+.nav-cta{background:var(--c1);color:white!important;padding:9px 22px;border-radius:100px;transition:opacity 0.2s}
+.nav-cta:hover{opacity:0.88}
+
+/* HERO */
+.hero-wrap{max-width:1100px;margin:0 auto;padding:64px 40px 52px}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.htag{display:inline-flex;align-items:center;gap:7px;background:#1B6FA815;color:var(--c2);padding:5px 16px;border-radius:100px;font-size:11px;font-weight:500;letter-spacing:0.07em;text-transform:uppercase;margin-bottom:20px}
+.hdot{width:7px;height:7px;border-radius:50%;background:var(--c1);flex-shrink:0}
+h1{font-size:clamp(2.2rem,4vw,3.4rem);line-height:1.1;font-weight:700;color:#1a1a1a;margin-bottom:18px}
+h1 em{font-style:normal;color:var(--c1)}
+.hsub{font-size:15px;color:#5a7060;line-height:1.8;max-width:460px;margin-bottom:30px;font-weight:300}
+.hbtns{display:flex;gap:14px;flex-wrap:wrap}
+.btn1{background:var(--c1);color:white;padding:13px 26px;border-radius:100px;font-weight:500;font-size:14px;transition:opacity 0.2s,transform 0.15s;display:inline-block}
+.btn1:hover{opacity:0.88;transform:translateY(-1px)}
+.btn2{border:1.5px solid var(--c1);color:var(--c1);padding:13px 26px;border-radius:100px;font-weight:500;font-size:14px;transition:all 0.2s;display:inline-block}
+.btn2:hover{background:#1B6FA810;transform:translateY(-1px)}
+.hcard{background:white;border-radius:24px;overflow:hidden;box-shadow:0 16px 48px #1B6FA815;aspect-ratio:1.25}
+.hcard-inner{width:100%;height:100%;background:#1B6FA810;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:28px}
+.hcard-logo{font-size:22px;font-weight:700;color:var(--c2)}
+.hcard-logo span{color:var(--c1)}
+.hcard-sub{font-size:9px;letter-spacing:0.22em;text-transform:uppercase;color:var(--c1);font-weight:500}
+
+/* STATS */
+.stats{background:var(--c2);padding:32px 40px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px;text-align:center}
+.snum{font-size:2.4rem;font-weight:700;color:#5DCAA5;line-height:1;margin-bottom:5px}
+.slbl{font-size:12px;color:rgba(255,255,255,0.5);font-weight:300;letter-spacing:0.04em}
+
+/* SERVICES */
+.sec{padding:56px 40px;max-width:1100px;margin:0 auto}
+.sec-tag{font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--c1);font-weight:500;margin-bottom:8px}
+.sec-title{font-size:clamp(1.8rem,3vw,2.4rem);font-weight:700;color:#1a1a1a;margin-bottom:12px;line-height:1.15}
+.sec-sub{color:#5a7060;font-size:14px;max-width:500px;line-height:1.75;font-weight:300;margin-bottom:32px}
+.sgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.scard{background:white;border-radius:18px;padding:22px;border:1px solid #1B6FA818;transition:transform 0.22s,box-shadow 0.22s;cursor:default}
+.scard:hover{transform:translateY(-4px);box-shadow:0 14px 36px #1B6FA814}
+.scard-icon{width:44px;height:44px;background:#1B6FA814;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:14px}
+.scard-t{font-size:14px;font-weight:700;color:#1a1a1a;margin-bottom:7px}
+.scard-d{font-size:13px;color:#5a7060;line-height:1.65;font-weight:300}
+
+/* TEAM */
+.team-sec{background:white;padding:56px 40px}
+.team-inner{max-width:1100px;margin:0 auto}
+.tgrid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:32px}
+.tcard{border-radius:18px;overflow:hidden;border:1px solid #1B6FA818;transition:transform 0.22s,box-shadow 0.22s}
+.tcard:hover{transform:translateY(-4px);box-shadow:0 14px 36px #1B6FA814}
+.tphoto{height:180px;background:#1B6FA812;display:flex;align-items:center;justify-content:center}
+.tinit{width:72px;height:72px;border-radius:50%;background:var(--c1);display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:700;color:white}
+.tinfo{padding:18px}
+.tname{font-size:16px;font-weight:700;color:#1a1a1a;margin-bottom:4px}
+.trole{font-size:11px;color:var(--c1);font-weight:500;letter-spacing:0.06em;text-transform:uppercase}
+
+/* CONTACT */
+.contact-sec{background:var(--c2);padding:56px 40px}
+.contact-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.contact-sec .sec-tag{color:#5DCAA5}
+.contact-sec .sec-title{color:white}
+.contact-sec .sec-sub{color:rgba(255,255,255,0.5);margin-bottom:28px}
+.cdet{display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,0.08)}
+.cdet:last-of-type{border-bottom:none}
+.cicon{width:40px;height:40px;border-radius:10px;background:rgba(91,202,165,0.15);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.clbl{font-size:10px;color:rgba(255,255,255,0.38);text-transform:uppercase;letter-spacing:0.07em;margin-bottom:3px}
+.cval{color:white;font-size:14px}
+.ctabox{background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.12);border-radius:18px;padding:32px}
+.ctabox h3{font-size:24px;font-weight:700;color:white;margin-bottom:10px}
+.ctabox p{color:rgba(255,255,255,0.48);font-size:13px;line-height:1.7;margin-bottom:22px;font-weight:300}
+.btn-w{background:white;color:var(--c2);padding:13px 26px;border-radius:100px;font-weight:500;font-size:14px;transition:transform 0.2s,opacity 0.2s;display:inline-block}
+.btn-w:hover{transform:translateY(-1px);opacity:0.92}
+
+/* FOOTER */
+footer{background:#0d2d40;padding:20px 40px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.fl{font-size:15px;font-weight:700;color:#5DCAA5}
+.fc{font-size:11px;color:rgba(255,255,255,0.28)}
+.flinks{display:flex;gap:20px;list-style:none}
+.flinks a{font-size:11px;color:rgba(255,255,255,0.28);transition:color 0.2s}
+.flinks a:hover{color:#5DCAA5}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+.hero-content{animation:fadeUp 0.7s ease both}
+.hero-visual{animation:fadeUp 0.7s 0.12s ease both}
+.fade{opacity:0;transform:translateY(18px);transition:opacity 0.55s ease,transform 0.55s ease}
+.fade.visible{opacity:1;transform:translateY(0)}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  nav{padding:12px 20px}
+  .nav-links{display:none}
+  .hero-wrap{padding:40px 20px}
+  .hero{grid-template-columns:1fr;gap:32px}
+  .hero-visual{display:none}
+  .stats{padding:24px 20px;grid-template-columns:repeat(3,1fr)}
+  .sec{padding:40px 20px}
+  .sgrid{grid-template-columns:1fr 1fr}
+  .team-sec{padding:40px 20px}
+  .tgrid{grid-template-columns:1fr}
+  .contact-sec{padding:40px 20px}
+  .contact-inner{grid-template-columns:1fr;gap:32px}
+  footer{padding:16px 20px;flex-direction:column;text-align:center}
+}
+@media(max-width:480px){
+  .sgrid{grid-template-columns:1fr}
+  h1{font-size:2rem}
+}
+</style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav>
+  <div class="logo-wrap">
+    <svg class="logo-svg" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="34" cy="13" r="9" fill="#1B6FA8" opacity="0.9"/>
+      <path d="M20 27 Q10 21 9 12 Q16 5 30 16" stroke="#1B6FA8" stroke-width="5" stroke-linecap="round" fill="none" opacity="0.65"/>
+      <path d="M28 21 Q44 15 51 27 Q57 40 44 51 Q31 59 18 51 Q8 43 16 31 Q21 23 28 21Z" fill="#1B6FA8" opacity="0.82"/>
+      <path d="M36 42 Q43 50 47 58" stroke="#154F78" stroke-width="4" stroke-linecap="round" fill="none"/>
+    </svg>
+    <div>
+      <div class="logo-text">move<span>2</span>motion</div>
+      <div class="logo-sub">Physiotherapie</div>
+    </div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#leistungen">Leistungen</a></li>
+    <li><a href="#team">Team</a></li>
+    <li><a href="#kontakt">Kontakt</a></li>
+    <li><a href="#kontakt" class="nav-cta">Termin buchen</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero-wrap">
+  <div class="hero">
+    <div class="hero-content">
+      <div class="htag"><div class="hdot"></div>Physiotherapie · Lengnau</div>
+      <h1>Weil <em>Bewegung</em><br>zählt.</h1>
+      <p class="hsub">Professionelle Physiotherapie in Lengnau — individuell, einfühlsam und wirksam. Claudia Schürch und Dorothee Schweizer begleiten Sie auf dem Weg zu mehr Lebensqualität.</p>
+      <div class="hbtns">
+        <a href="#kontakt" class="btn1">Jetzt Termin buchen →</a>
+        <a href="#leistungen" class="btn2">Unsere Leistungen</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hcard">
+        <div class="hcard-inner">
+          <svg viewBox="0 0 90 90" width="110" height="110" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="50" cy="16" r="12" fill="#1B6FA8" opacity="0.88"/>
+            <path d="M32 34 Q18 28 14 16 Q22 6 42 20" stroke="#1B6FA8" stroke-width="7" stroke-linecap="round" fill="none" opacity="0.65"/>
+            <path d="M40 28 Q58 20 68 34 Q76 50 60 62 Q44 72 28 62 Q14 52 24 38 Q30 28 40 28Z" fill="#1B6FA8" opacity="0.82"/>
+            <path d="M52 54 Q62 64 68 76" stroke="#154F78" stroke-width="6" stroke-linecap="round" fill="none"/>
+          </svg>
+          <div class="hcard-logo">move<span>2</span>motion</div>
+          <div class="hcard-sub">Physiotherapie</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats">
+  <div><div class="snum">2</div><div class="slbl">Expertinnen im Team</div></div>
+  <div><div class="snum">100%</div><div class="slbl">Individuelle Betreuung</div></div>
+  <div><div class="snum">∞</div><div class="slbl">Freude an Bewegung</div></div>
+</div>
+
+<!-- LEISTUNGEN -->
+<div class="sec" id="leistungen">
+  <div class="fade">
+    <div class="sec-tag">Was wir anbieten</div>
+    <div class="sec-title">Unsere Leistungen</div>
+    <p class="sec-sub">Wir behandeln ganzheitlich — von akuten Beschwerden bis zur Rehabilitation. Ihr Wohlbefinden steht bei uns im Mittelpunkt.</p>
+  </div>
+  <div class="sgrid">
+    <div class="scard fade"><div class="scard-icon">🦴</div><div class="scard-t">Orthopädie & Rehabilitation</div><p class="scard-d">Gezielte Behandlung von Gelenk-, Rücken- und Muskelbeschwerden. Wir begleiten Sie sicher zurück in Bewegung.</p></div>
+    <div class="scard fade"><div class="scard-icon">💆</div><div class="scard-t">Manuelle Therapie</div><p class="scard-d">Gelenkmobilisation und Weichteilbehandlung für mehr Beweglichkeit und weniger Schmerzen — nachhaltig und sanft.</p></div>
+    <div class="scard fade"><div class="scard-icon">🏃</div><div class="scard-t">Sportphysiotherapie</div><p class="scard-d">Verletzungsprävention und Leistungsoptimierung für Freizeitsportler und Athleten aller Niveaus.</p></div>
+    <div class="scard fade"><div class="scard-icon">🤰</div><div class="scard-t">Beckenbodentherapie</div><p class="scard-d">Spezialisierte Begleitung vor und nach der Geburt sowie bei Beckenbodenbeschwerden.</p></div>
+    <div class="scard fade"><div class="scard-icon">🧠</div><div class="scard-t">Neurologie</div><p class="scard-d">Physiotherapie bei neurologischen Erkrankungen — individuell angepasst an Ihren Alltag und Ihre Ziele.</p></div>
+    <div class="scard fade"><div class="scard-icon">🌿</div><div class="scard-t">Prävention & Beratung</div><p class="scard-d">Früherkennung und gezielte Übungen, damit Sie erst gar nicht in Beschwerden geraten.</p></div>
+  </div>
+</div>
+
+<!-- TEAM -->
+<div class="team-sec" id="team">
+  <div class="team-inner">
+    <div class="fade">
+      <div class="sec-tag">Ihr Therapeutinnen-Team</div>
+      <div class="sec-title">Wir sind move2motion</div>
+      <p class="sec-sub">Zwei Physiotherapeutinnen mit Herz und Fachwissen — gemeinsam für Ihre Gesundheit in Lengnau.</p>
+    </div>
+    <div class="tgrid">
+      <div class="tcard fade">
+        <div class="tphoto"><div class="tinit">CS</div></div>
+        <div class="tinfo"><div class="tname">Claudia Schürch</div><div class="trole">Dipl. Physiotherapeutin</div></div>
+      </div>
+      <div class="tcard fade">
+        <div class="tphoto"><div class="tinit">DS</div></div>
+        <div class="tinfo"><div class="tname">Dorothee Schweizer</div><div class="trole">Dipl. Physiotherapeutin</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- KONTAKT -->
+<div class="contact-sec" id="kontakt">
+  <div class="contact-inner">
+    <div class="fade">
+      <div class="sec-tag">Kontakt</div>
+      <div class="sec-title">Wir freuen uns<br>auf Sie.</div>
+      <p class="sec-sub">Vereinbaren Sie jetzt Ihren ersten Termin oder kommen Sie einfach vorbei — wir sind für Sie da.</p>
+      <div class="cdet"><div class="cicon">📍</div><div><div class="clbl">Adresse</div><div class="cval">Landstrasse 3, 5624 Lengnau</div></div></div>
+      <div class="cdet"><div class="cicon">📞</div><div><div class="clbl">Telefon</div><div class="cval">055 552 08 80</div></div></div>
+      <div class="cdet"><div class="cicon">🌐</div><div><div class="clbl">Website</div><div class="cval">www.move2motion.ch</div></div></div>
+      <div class="cdet"><div class="cicon">📸</div><div><div class="clbl">Instagram</div><div class="cval">@move2motion.ch</div></div></div>
+    </div>
+    <div class="ctabox fade">
+      <h3>Termin buchen</h3>
+      <p>Rufen Sie uns an oder schreiben Sie uns — wir finden gemeinsam den passenden Termin für Sie.</p>
+      <a href="tel:0555520880" class="btn-w">→ Jetzt anrufen</a>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="fl">move2motion</div>
+  <div class="fc">© 2025 move2motion GmbH · Lengnau</div>
+  <ul class="flinks">
+    <li><a href="#">Impressum</a></li>
+    <li><a href="#">Datenschutz</a></li>
+  </ul>
+</footer>
+
+<script>
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
